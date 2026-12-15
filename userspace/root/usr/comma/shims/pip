@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 
-PIP_PATH=/usr/local/venv/bin/pip
+PIP_PATH=$(dirname $(which python))/pip
 export TMPDIR=/tmp/pip-tmp
 
 # setup large tmp for install

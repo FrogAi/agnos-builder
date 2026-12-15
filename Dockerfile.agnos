@@ -85,6 +85,7 @@ RUN /tmp/agnos/base_setup.sh
 
 # Install openpilot Python dependencies
 COPY ./userspace/openpilot_python_dependencies.sh /tmp/agnos/
+COPY ./userspace/python3.11 /tmp/agnos/python3.11
 RUN /tmp/agnos/openpilot_python_dependencies.sh
 
 # ################### #
@@ -199,6 +200,9 @@ RUN update-alternatives --set iptables /usr/sbin/iptables-legacy && \
 
 # Setup hostname resolution for our custom hostname
 RUN sed -i 's/hosts:          files dns myhostname/hosts:          files myhostname dns/g' /etc/nsswitch.conf
+
+# Python 3.11's own library comes without bytecode, and the device can't write any
+RUN /usr/local/python3.11/bin/python3.11 -m compileall -q -x site-packages /usr/local/python3.11/lib/python3.11
 
 COPY ./userspace/trim.sh /tmp/agnos/
 RUN /tmp/agnos/trim.sh
