@@ -1,0 +1,27 @@
+[Unit]
+Description=Weston
+DefaultDependencies=no
+# only one of them can own the screen
+Conflicts=magic.service getty@tty1.service shutdown.target
+After=magic.service udev-devices.service
+Before=shutdown.target
+
+[Service]
+Type=simple
+Slice=app.slice
+# below 0, so the kernel's lowmemorykiller never picks the app
+OOMScoreAdjust=-500
+Restart=no
+KillSignal=SIGKILL
+Environment="XDG_RUNTIME_DIR=/var/tmp/weston"
+
+UtmpIdentifier=tty1
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+
+ExecStartPre=/usr/local/venv/bin/python -c 'import fcntl; KDSETMODE = 0x4B3A; KD_TEXT = 0x00; fd = open("/dev/tty1", "w"); fcntl.ioctl(fd, KDSETMODE, KD_TEXT); fd.close()'
+ExecStartPre=/usr/bin/install -d -o comma -g comma -m 700 ${XDG_RUNTIME_DIR}
+ExecStartPre=/usr/bin/chvt 1
+ExecStart=/usr/comma/run_in_app_group.sh /usr/bin/weston --idle-time=0 --tty=1 --config=/usr/comma/weston.ini

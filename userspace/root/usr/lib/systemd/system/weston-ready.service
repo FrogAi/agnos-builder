@@ -1,0 +1,23 @@
+[Unit]
+Description=Weston is ready for clients
+DefaultDependencies=no
+Requires=weston.service
+After=weston.service
+Before=shutdown.target
+Conflicts=shutdown.target
+PartOf=weston.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# comma.sh waits for this, and a Weston that fails never makes its socket
+TimeoutStartSec=20
+Environment="XDG_RUNTIME_DIR=/var/tmp/weston"
+
+ExecStart=/bin/bash -c "while [ ! -e \"$XDG_RUNTIME_DIR/wayland-0\" ]; do sleep 0.1; done"
+
+# still starting after socket comes up
+ExecStart=/bin/sleep 0.5
+
+ExecStart=/bin/bash -c "chown -R comma: $XDG_RUNTIME_DIR"
+ExecStart=/bin/bash -c "chmod -R 700 $XDG_RUNTIME_DIR"

@@ -200,7 +200,8 @@ class TestAgnos(unittest.TestCase):
     self.assertAlmostEqual(refresh_rate(), 60, delta=1)
 
   def test_screen_calibration(self):
-    journal = run("journalctl", "-b", "-u", "magic", "-o", "cat")
+    # on a Qt build, Weston has the screen
+    journal = run("journalctl", "-b", "-u", "magic", "-u", "weston", "-o", "cat")
     if "mici" in read("/sys/firmware/devicetree/base/model"):
       self.assertTrue("Successfully setup screen calibration" in journal, "magic didn't set the gamma curves")
     else:

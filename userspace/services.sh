@@ -44,6 +44,8 @@ systemctl mask alsa-restore.service
 # boot.sh mounts a fresh /tmp, and this would delete what's already using it
 ln -s /dev/null /etc/tmpfiles.d/tmp.conf
 systemctl disable dpkg-db-backup.timer
+systemctl disable console-setup.service
+systemctl disable keyboard-setup.service
 systemctl disable nvmefc-boot-connections.service
 systemctl disable nvmf-autoconnect.service
 systemctl disable smartmontools.service

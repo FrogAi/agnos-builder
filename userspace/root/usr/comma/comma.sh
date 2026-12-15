@@ -75,6 +75,17 @@ while true; do
   handle_setup_keys
 
   if [ -f $CONTINUE ]; then
+    # the installer may have just put the build there
+    source /etc/profile
+
+    # a Qt screen draws through Weston, which can't share the screen
+    if [ "$QT_QPA_PLATFORM" = "wayland-egl" ]; then
+      /usr/local/venv/bin/python -c "from PIL import Image; Image.open('/usr/comma/bg.png').convert('RGB').rotate(270, expand=True).save('/tmp/bg.jpg')"
+      pkill -f $INSTALLER
+      wait
+      sudo systemctl start weston-ready
+    fi
+
     exec "$CONTINUE"
   fi
 

@@ -9,17 +9,28 @@ apt-get install --no-install-recommends -yq \
     curl \
     evtest \
     g++ \
+    kbd \
     libbz2-dev \
+    libcairo2:armhf \
+    libcups2t64 \
     libcurl4-openssl-dev \
     libdbus-1-dev \
     libdrm-dev \
+    libdrm2:armhf \
     libeigen3-dev \
+    libfontconfig1 \
     libgbm-dev \
     libglib2.0-0t64 \
     libglib2.0-dev \
+    libgstreamer1.0-0 \
+    libharfbuzz0b \
     libi2c-dev \
+    libinput10:armhf \
     libjpeg-dev \
+    libjpeg-turbo8:armhf \
     libportaudio2 \
+    libpulse0 \
+    libsm6 \
     libsndio7.0 \
     libssl-dev \
     libstdc++6:armhf \
@@ -28,8 +39,21 @@ apt-get install --no-install-recommends -yq \
     libva-drm2 \
     libva-x11-2 \
     libvdpau1 \
+    libwayland-cursor0 \
+    libwayland-server0 \
+    libwayland-server0:armhf \
     libx264-164 \
+    libxcb-icccm4 \
+    libxcb-image0 \
+    libxcb-keysyms1 \
+    libxcb-render-util0 \
     libxcb-shape0 \
+    libxcb-xinerama0 \
+    libxcb-xinput0 \
+    libxcomposite1 \
+    libxkbcommon-x11-0 \
+    libxkbcommon0:armhf \
+    libxrender1 \
     libxv1 \
     libzmq3-dev \
     make \

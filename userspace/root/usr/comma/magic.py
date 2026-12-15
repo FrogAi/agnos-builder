@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, socket, struct, threading, time
+import os, select, socket, struct, threading, time
 from array import array
 
 SOCK_PATH = "/tmp/drmfd.sock"
@@ -92,6 +92,12 @@ def main():
   server.bind(SOCK_PATH)
   server.settimeout(0.1)
   server.listen(1)
+
+  # a Qt build draws through Weston, which takes the screen from magic. a picture drawn before that only flashes,
+  # so the bootloader's logo stays up until a client, such as reset, needs magic
+  if os.getenv("QT_QPA_PLATFORM") == "wayland-egl":
+    power_screen()
+    select.select([server], [], [])
 
   # importing pyray takes ~0.3 s, so clients can connect before it
   global rl

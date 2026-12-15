@@ -23,8 +23,8 @@ rm -f "$lib"/libgallium-*.so "$lib"/libEGL_mesa.so* "$lib"/libGLX_mesa.so* "$lib
 rm -rf "$lib"/dri "$lib"/gbm
 rm /usr/share/glvnd/egl_vendor.d/50_mesa.json
 
-# only ModemManager uses udev, through udev-devices.service. boot.sh sets up the rest of /dev
-find /usr/lib/udev/rules.d -type f ! -name 50-udev-default.rules ! -name 60-serial.rules \
+# only Weston and ModemManager use udev, through udev-devices.service. boot.sh sets up the rest of /dev
+find /usr/lib/udev/rules.d -type f ! -name 50-udev-default.rules ! -name 60-input-id.rules ! -name 60-serial.rules \
   ! -name '77-mm-*.rules' ! -name 80-mm-candidate.rules -delete
 rm -rf /usr/lib/udev/hwdb.*
 

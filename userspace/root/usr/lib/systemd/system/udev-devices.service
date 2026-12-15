@@ -1,5 +1,5 @@
 [Unit]
-Description=Tell udev about the devices ModemManager uses
+Description=Tell udev about the devices Weston and ModemManager use
 # boot.sh sets up the rest of /dev
 DefaultDependencies=no
 Wants=systemd-udevd.service
@@ -10,7 +10,7 @@ Conflicts=shutdown.target
 [Service]
 Type=oneshot
 RemainAfterExit=true
-ExecStart=/usr/bin/udevadm trigger --action=add --subsystem-match=net --subsystem-match=usb
+ExecStart=/usr/bin/udevadm trigger --action=add --subsystem-match=input --subsystem-match=net --subsystem-match=usb
 ExecStart=/usr/bin/udevadm trigger --action=add --subsystem-match=tty --sysname-match=ttyACM* --sysname-match=ttyUSB*
 ExecStart=/usr/bin/udevadm settle --timeout=5
 

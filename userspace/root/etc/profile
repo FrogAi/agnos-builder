@@ -29,6 +29,14 @@ fi
 # display setup
 export XDG_RUNTIME_DIR="/var/tmp/xdg"
 
+# these builds draw on Weston. openpilot 0.10.0 only has the first file, and a compiled FrogPilot only the second
+if [ -f /data/openpilot/selfdrive/ui/qt/window.cc ] || [ -f /data/openpilot/selfdrive/ui/qt/python_helpers.py ]; then
+  export QT_QPA_PLATFORM=wayland-egl
+  export XDG_RUNTIME_DIR="/var/tmp/weston"
+else
+  unset QT_QPA_PLATFORM
+fi
+
 # python setup
 export PYTHONPATH="/data/pythonpath"
 export CC="${CC:-clang}"
