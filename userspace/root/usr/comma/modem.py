@@ -332,15 +332,15 @@ class Modem:
       # clear initial EPS bearer APN (some carriers reject the default)
       'AT+CGDCONT=0,"IP",""',
 
-      # SIM hot swap
-      'AT+QSIMDET=1,0',
-      'AT+QSIMSTAT=1',
-
       # configure modem as data-centric
       'AT+QNVW=5280,0,"0102000000000000"',
       'AT+QNVFW="/nv/item_files/ims/IMS_enable",00',
       'AT+QNVFW="/nv/item_files/modem/mmode/ue_usage_setting",01',
     ]
+    with open("/sys/firmware/devicetree/base/model") as f:
+      # SIM hot swap, not routed on tici
+      if "tici" not in f.read():
+        cmds += ['AT+QSIMDET=1,0', 'AT+QSIMSTAT=1']
     for c in cmds:
       self._at(c)
 
