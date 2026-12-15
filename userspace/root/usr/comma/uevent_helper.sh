@@ -16,7 +16,7 @@ case "$SUBSYSTEM" in
     [ "$DEVTYPE" = usb_device ] && chmod 664 "/dev/$DEVNAME"
     ;;
   tty)
-    # the modem's ports come back when it resets, modem.py only fixes them up when it starts over
+    # the modem's ports come back when it resets
     case "$DEVNAME" in
       ttyUSB*)
         chgrp dialout "/dev/$DEVNAME"

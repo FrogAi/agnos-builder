@@ -1,0 +1,24 @@
+[Unit]
+Description=Modem Manager
+After=polkit.service
+Requires=polkit.service
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.ModemManager1
+Slice=app.slice
+# openpilot gives each of its questions 0.1 s, and without --debug it refuses AT commands
+ExecStart=/usr/comma/run_in_app_group.sh /usr/sbin/ModemManager --filter-policy=strict --debug
+StandardError=null
+Restart=on-abort
+CapabilityBoundingSet=CAP_SYS_ADMIN
+ProtectSystem=true
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_NETLINK AF_UNIX
+NoNewPrivileges=true
+User=root
+
+[Install]
+WantedBy=multi-user.target
+Alias=dbus-org.freedesktop.ModemManager1.service

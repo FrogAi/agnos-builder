@@ -23,16 +23,18 @@ rm -f "$lib"/libgallium-*.so "$lib"/libEGL_mesa.so* "$lib"/libGLX_mesa.so* "$lib
 rm -rf "$lib"/dri "$lib"/gbm
 rm /usr/share/glvnd/egl_vendor.d/50_mesa.json
 
-# udev isn't used, see boot.sh. NetworkManager and others still depend on the package.
-dpkg --purge --force-depends udev
-rm -rf /usr/lib/udev /etc/udev
+# only ModemManager uses udev, through udev-devices.service. boot.sh sets up the rest of /dev
+find /usr/lib/udev/rules.d -type f ! -name 50-udev-default.rules ! -name 60-serial.rules \
+  ! -name '77-mm-*.rules' ! -name 80-mm-candidate.rules -delete
+rm -rf /usr/lib/udev/hwdb.*
 
 # systemd loads every unit it can reach before it starts the first job, about 1 ms each at boot.
 # AGNOS has no initrd, TPM, encrypted or verity disks, sysext, fsck or binfmt, so drop their units.
 cd /usr/lib/systemd/system
 rm -rf initrd* systemd-pcr* systemd-tpm2* systemd-repart* systemd-firstboot* systemd-sysext* systemd-bsod* \
   systemd-battery-check* systemd-hibernate-resume* systemd-soft-reboot* soft-reboot.target systemd-fsck* \
-  remote-* cryptsetup* veritysetup* integritysetup* systemd-binfmt* proc-sys-fs-binfmt*
+  remote-* cryptsetup* veritysetup* integritysetup* systemd-binfmt* proc-sys-fs-binfmt* \
+  systemd-hwdb* systemd-udev-settle* systemd-udev-trigger* {sockets,sysinit}.target.wants/systemd-udevd*
 find . -xtype l -delete
 
 # goes over loglevel=3 from the kernel cmdline, the serial console is slow enough that printing errors stalls boot

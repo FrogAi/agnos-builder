@@ -13,5 +13,7 @@ apt-get install --no-install-recommends -yq \
     libglib2.0-0t64 \
     libportaudio2 \
     make \
+    mobile-broadband-provider-info \
     pkg-config \
+    udev \
     wget
