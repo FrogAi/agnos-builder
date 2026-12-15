@@ -9,6 +9,7 @@ systemctl enable ultimate_provisioning.service
 systemctl enable lte.service
 systemctl enable ModemManager.service
 systemctl enable udev-devices.service
+systemctl enable cdsprpcd.service
 systemctl enable magic.service
 systemctl enable wifi.service
 systemctl enable power_monitor.service
@@ -43,6 +44,12 @@ systemctl mask alsa-restore.service
 # boot.sh mounts a fresh /tmp, and this would delete what's already using it
 ln -s /dev/null /etc/tmpfiles.d/tmp.conf
 systemctl disable dpkg-db-backup.timer
+systemctl disable nvmefc-boot-connections.service
+systemctl disable nvmf-autoconnect.service
+systemctl disable smartmontools.service
+# only once the line above has taken away the other service's alias of the same name
+systemctl disable smartd.service
+systemctl disable uuidd.socket
 
 # unused, and mounting them all at once can trip systemd's mount rate limit, holding up everything else for up to 1s
 systemctl mask sys-fs-fuse-connections.mount sys-kernel-tracing.mount sys-kernel-config.mount

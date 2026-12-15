@@ -1,0 +1,11 @@
+[Unit]
+Description=cDSP RPC daemon
+After=boot.service
+
+[Service]
+Slice=app.slice
+ExecStart=/usr/comma/run_in_app_group.sh /usr/bin/cdsprpcd
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

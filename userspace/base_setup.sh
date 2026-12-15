@@ -7,6 +7,9 @@ export DEBIAN_FRONTEND=noninteractive
 # Identify this image to openpilot.
 touch /TICI /AGNOS
 
+# The DSP's programs are 32-bit.
+dpkg --add-architecture armhf
+
 # Install package management prerequisites.
 apt-get update
 apt-get install --no-install-recommends -yq ca-certificates curl sudo wget
