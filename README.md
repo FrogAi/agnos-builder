@@ -1,11 +1,11 @@
 # agnos-builder
 
-This is the builder repo for AGNOS, our Ubuntu based OS. AGNOS runs on the comma 3X and [comma four](https://comma.ai/shop/comma-four).
+This is the builder repo for AGNOS, our Ubuntu based OS. This branch's AGNOS runs on the comma 3, and on the comma 3X that has the Snapdragon 845 chip.
 
 > [!NOTE]
 > Use https://flash.comma.ai if you're looking to reflash your device to a clean factory state.
 
-AGNOS includes all the software to boot and run a comma 3X and four.
+This branch's AGNOS includes all the software to boot and run a comma 3, or a comma 3X that has the Snapdragon 845 chip.
 This repo builds the two main parts of that (system and kernel) and packages it all up into a "release".
 
 ## Development
@@ -17,7 +17,7 @@ Any system that supports a recent [Docker](https://docs.docker.com/get-docker/) 
 
 Run once to set things up:
 ```sh
-git clone https://github.com/commaai/agnos-builder.git
+git clone -b agnos-20.8-0.9.7 https://github.com/FrogAi/agnos-builder.git
 
 cd agnos-builder
 git submodule update --init agnos-kernel-sdm845
@@ -52,6 +52,8 @@ git submodule update --init agnos-kernel-sdm845
     ```
 
 ### Flashing
+
+Don't flash this onto a comma four, or onto a comma 3X whose `/sys/devices/soc0/soc_id` is 348 (the Snapdragon 850 chip), because it may not start until you erase and restore it with [comma's flash tool](https://flash.comma.ai).
 
 Flashing to a comma 3/3X (Be sure to set your device in QDL mode before flashing. Refer to [QDL MODE Section](https://flash.comma.ai/) for more information.):
 ```

@@ -99,8 +99,25 @@ function mount_data {
   mkdir -p /data/etc/netplan /data/etc/NetworkManager/system-connections /data/ssh /data/tmp \
     /data/persist/hlos_rfs/shared /data/persist/rfs/shared \
     /data/persist/rfs/msm/adsp /data/persist/rfs/msm/mpss
-  touch /data/etc/timezone /data/etc/localtime
+  touch /data/etc/timezone
+  # openpilot up to 0.9.7 linked this one into the read-only rootfs, and touch would follow the link
+  [ -L /data/etc/localtime ] || touch /data/etc/localtime
   chown comma: /data/ssh /data/tmp
+}
+
+# some comma threes keep their drives on an NVMe drive
+function mount_media {
+  # PCI is probed before userspace, so without an NVMe controller there's nothing to wait for
+  grep -qs "^0x0108" /sys/bus/pci/devices/*/class || return 0
+  local start=$SECONDS
+  until [ -b /dev/nvme0n1 ]; do
+    (( SECONDS - start < PARTITION_TIMEOUT )) || { echo "no NVMe drive"; return 1; }
+    sleep 0.1
+  done
+  wait_mount /data
+  mkdir -p /data/media
+  mount -o discard,nosuid,nodev /dev/nvme0n1 /data/media
+  chown comma: /data/media
 }
 
 function mount_cache {
@@ -329,6 +346,13 @@ function setup_gpios {
     )
   elif grep -q tizi /sys/firmware/devicetree/base/model; then
     pins+=(1264) # POWER ALERT
+  elif grep -q tici /sys/firmware/devicetree/base/model; then
+    pins+=(
+      30    # HUB_RST_N
+      33    # GPS_SAFEBOOT_N
+      32    # GPS_RST_N
+      1264  # POWER ALERT
+    )
   fi
 
   local p d nodes=()
@@ -340,6 +364,11 @@ function setup_gpios {
   chgrp -f gpio "${nodes[@]}"
   chmod -f 770 "${nodes[@]}"
 
+  # take the comma three's USB hub out of reset, its panda and modem are on it
+  if grep -q tici /sys/firmware/devicetree/base/model; then
+    echo high > /sys/class/gpio/gpio30/direction
+  fi
+
   return $ret
 }
 
@@ -347,6 +376,7 @@ run_init mount_dsp
 run_init mount_firmware
 run_init mount_persist
 run_init mount_data
+run_init mount_media
 run_init mount_cache
 run_init mount_tmp
 run_init mount_var
